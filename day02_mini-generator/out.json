@@ -1,0 +1,65 @@
+{
+  "requirement": "User resets password via email OTP",
+  "test_cases": [
+    {
+      "title": "Happy: Valid typical input",
+      "type": "happy",
+      "steps": [
+        "Open login page",
+        "Enter valid email and password",
+        "Click Login"
+      ],
+      "expected_result": "User is signed in and redirected to dashboard."
+    },
+    {
+      "title": "Happy: Boundary min length values",
+      "type": "happy",
+      "steps": [
+        "Open login page",
+        "Enter shortest valid email/password",
+        "Click Login"
+      ],
+      "expected_result": "Login succeeds with minimal valid inputs."
+    },
+    {
+      "title": "Edge: Leading/trailing spaces",
+      "type": "edge",
+      "steps": [
+        "Open login page",
+        "Enter email/password with spaces around",
+        "Click Login"
+      ],
+      "expected_result": "Spaces trimmed or validation message shown appropriately."
+    },
+    {
+      "title": "Edge: Slow network",
+      "type": "edge",
+      "steps": [
+        "Throttle network to 'Slow 3G'",
+        "Attempt login",
+        "Wait for response"
+      ],
+      "expected_result": "Loading state shown; no duplicate submissions; eventual correct result."
+    },
+    {
+      "title": "Negative: Wrong password",
+      "type": "negative",
+      "steps": [
+        "Open login page",
+        "Enter valid email and incorrect password",
+        "Click Login"
+      ],
+      "expected_result": "Login denied with generic, safe error message."
+    },
+    {
+      "title": "Negative: Required fields empty",
+      "type": "negative",
+      "steps": [
+        "Open login page",
+        "Leave email and password empty",
+        "Click Login"
+      ],
+      "expected_result": "Submission blocked; required field errors are shown."
+    }
+  ]
+}
